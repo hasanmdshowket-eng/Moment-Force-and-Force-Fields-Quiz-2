@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Science Exam: Moment Force and Force Fields</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1e5799;
+            --secondary: #2989d8;
+            --accent: #a8c3e7;
+            --success: #28a745;
+            --error: #dc3545;
+            --warning: #ffc107;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .exam-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* HEADER */
+        .header {
+            background: linear-gradient(120deg, #1e5799 0%, #207cca 58%, #2989d8 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header h1 { font-size: 28px; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .teacher-info { font-size: 18px; margin-bottom: 20px; font-style: italic; }
+        
+        .student-info { display: flex; justify-content: center; gap: 40px; margin-top: 20px; flex-wrap: wrap; }
+        .info-field { flex: 1; max-width: 300px; min-width: 200px; }
+        .info-field label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .info-field input { width: 100%; padding: 8px 12px; border: 2px solid #a8c3e7; border-radius: 4px; font-family: inherit; font-size: 16px; }
+        .input-error { border-color: var(--error) !important; background-color: #fff8f8; }
+
+        /* SECTIONS */
+        .section { padding: 30px; border-bottom: 2px dashed #e0e6ef; }
+        .section-title { font-size: 24px; color: var(--primary); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+        .sub-header { font-size: 1.2rem; color: #b45309; font-weight: bold; margin: 20px 0 15px 0; border-bottom: 1px solid #b45309; display: inline-block; }
+        
+        /* CARDS */
+        .question-card {
+            background: #f9fbfd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        .question-card:hover { box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); transform: translateX(5px); }
+        .question-text { font-weight: bold; color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; }
+        
+        /* OPTIONS */
+        .options { margin-left: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .option { display: flex; align-items: center; cursor: pointer; padding: 5px; border-radius: 4px; transition: background 0.2s; }
+        .option:hover { background: #e6f0ff; }
+        .option input { margin-right: 10px; transform: scale(1.2); cursor: pointer; }
+        .option label { cursor: pointer; font-size: 1rem; }
+        
+        /* EXTRAS */
+        .guided-hint { background: #e6f2ff; border-left: 3px solid #4da6ff; padding: 10px 15px; margin-top: 15px; font-style: italic; font-size: 0.9rem; color: #555; }
+        .table-container { margin: 15px 0; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        table, th, td { border: 1px solid #a8c3e7; padding: 10px; text-align: center; }
+        th { background-color: #e6f0ff; color: var(--primary); }
+        .visual-box { text-align: center; margin: 15px 0; padding: 10px; background: white; border: 1px dashed #a8c3e7; }
+        svg { max-width: 100%; height: auto; }
+        .open-ended-answer { margin-top: 10px; width: 100%; padding: 10px; border: 2px solid #a8c3e7; border-radius: 4px; font-family: inherit; font-size: 16px; min-height: 60px; }
+
+        /* GRADING AREA */
+        .actions { text-align: center; padding: 30px; background: #f0f5ff; }
+        .grade-btn {
+            background: linear-gradient(120deg, #1e5799 0%, #2989d8 100%);
+            color: white; border: none; padding: 15px 40px; font-size: 1.2rem;
+            border-radius: 50px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(30, 87, 153, 0.4);
+            transition: transform 0.2s;
+        }
+        .grade-btn:hover { transform: translateY(-2px); }
+        
+        .score-display {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: none;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+
+        .grading-details {
+            display: none;
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .correct-answer-reveal, .model-answer {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+        .correct-answer-reveal { color: var(--success); font-weight: bold; border-top: 1px solid #eee; }
+        .model-answer { background: #f8fff9; border-left: 4px solid var(--success); color: #333; }
+
+        .footer { text-align: center; padding: 20px; background: #f0f5ff; color: var(--primary); font-size: 14px; border-top: 1px solid #a8c3e7; }
+        .download-link {
+            display: inline-block; margin-top: 15px; color: white; background-color: var(--success);
+            text-decoration: none; font-weight: bold; padding: 10px 20px; border-radius: 5px; cursor: pointer;
+        }
+        .download-link:hover { background-color: #218838; }
+
+        /* SVG Styles */
+        .svg-arrow { stroke: #1e3a8a; stroke-width: 2; marker-end: url(#arrowhead); }
+        .svg-beam { stroke: #4b5563; stroke-width: 6; stroke-linecap: round; }
+        .svg-pivot { fill: #b45309; }
+
+        @media (max-width: 768px) { .options { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    
+    <svg style="display: none;">
+        <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1e3a8a" /></marker></defs>
+    </svg>
+
+    <div class="exam-container">
+        <div class="header">
+            <h1>Grade 8 Science Exam: Moment Force and Force Fields</h1>
+            <div class="teacher-info">Teacher: MD Showket Hasan</div>
+            <div class="student-info">
+                <div class="info-field">
+                    <label for="student-name">Student Name:</label>
+                    <input type="text" id="student-name" placeholder="Enter full name">
+                </div>
+                <div class="info-field">
+                    <label for="student-number">Student Number:</label>
+                    <input type="text" id="student-number" placeholder="ID Number">
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 1 -->
+        <div class="section">
+            <div class="section-title">Section 1: Multiple Choice Questions (25 marks)</div>
+            <div class="sub-header">Part A: Theoretical & Scientific Facts</div>
+            
+            <!-- Q1 --> <div class="question-card" id="q1"><div class="question-text">1. Which of the following best defines a "Moment of Force"?</div><div class="options"><div class="option"><input type="radio" name="q1" value="A"><label>A. Speed in straight line</label></div><div class="option"><input type="radio" name="q1" value="B"><label>B. Turning effect around a pivot</label></div><div class="option"><input type="radio" name="q1" value="C"><label>C. Total weight</label></div><div class="option"><input type="radio" name="q1" value="D"><label>D. Friction</label></div></div><div class="guided-hint">Think about how a spanner turns a nut.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q2 --> <div class="question-card" id="q2"><div class="question-text">2. Standard SI unit for Moment of Force?</div><div class="options"><div class="option"><input type="radio" name="q2" value="A"><label>A. Newton (N)</label></div><div class="option"><input type="radio" name="q2" value="B"><label>B. Kilogram (kg)</label></div><div class="option"><input type="radio" name="q2" value="C"><label>C. Newton-meter (Nm)</label></div><div class="option"><input type="radio" name="q2" value="D"><label>D. m/s</label></div></div><div class="guided-hint">Force x Distance.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q3 --> <div class="question-card" id="q3"><div class="question-text">3. Gravitational force is always:</div><div class="options"><div class="option"><input type="radio" name="q3" value="A"><label>A. Repulsive</label></div><div class="option"><input type="radio" name="q3" value="B"><label>B. Attractive</label></div><div class="option"><input type="radio" name="q3" value="C"><label>C. Neutral</label></div><div class="option"><input type="radio" name="q3" value="D"><label>D. Sideways</label></div></div><div class="guided-hint">Have you seen a ball fall up?</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q4 --> <div class="question-card" id="q4"><div class="question-text">4. Rotational Equilibrium occurs when:</div><div class="options"><div class="option"><input type="radio" name="q4" value="A"><label>A. Forces equal</label></div><div class="option"><input type="radio" name="q4" value="B"><label>B. Spinning fast</label></div><div class="option"><input type="radio" name="q4" value="C"><label>C. Sum Clockwise = Sum Counter-Clockwise</label></div><div class="option"><input type="radio" name="q4" value="D"><label>D. No pivot</label></div></div><div class="guided-hint">Balanced seesaw.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q5 --> <div class="question-card" id="q5"><div class="question-text">5. Simple machine relying on moments:</div><div class="options"><div class="option"><input type="radio" name="q5" value="A"><label>A. Ramp</label></div><div class="option"><input type="radio" name="q5" value="B"><label>B. Claw Hammer</label></div><div class="option"><input type="radio" name="q5" value="C"><label>C. Block</label></div><div class="option"><input type="radio" name="q5" value="D"><label>D. Surface</label></div></div><div class="guided-hint">Uses handle leverage.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q6 --> <div class="question-card" id="q6"><div class="question-text">6. Electric field lines around POSITIVE charge:</div><div class="options"><div class="option"><input type="radio" name="q6" value="A"><label>A. Outward</label></div><div class="option"><input type="radio" name="q6" value="B"><label>B. Inward</label></div><div class="option"><input type="radio" name="q6" value="C"><label>C. Circles</label></div><div class="option"><input type="radio" name="q6" value="D"><label>D. None</label></div></div><div class="guided-hint">Radiates away.</div><div class="correct-answer-reveal">Correct Answer: A</div></div>
+            <!-- Q7 --> <div class="question-card" id="q7"><div class="question-text">7. Magnetic field lines travel:</div><div class="options"><div class="option"><input type="radio" name="q7" value="A"><label>A. S to N</label></div><div class="option"><input type="radio" name="q7" value="B"><label>B. E to W</label></div><div class="option"><input type="radio" name="q7" value="C"><label>C. N to S</label></div><div class="option"><input type="radio" name="q7" value="D"><label>D. Center</label></div></div><div class="guided-hint">Exits North.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q8 --> <div class="question-card" id="q8"><div class="question-text">8. Why place door handle far from hinge?</div><div class="options"><div class="option"><input type="radio" name="q8" value="A"><label>A. Style</label></div><div class="option"><input type="radio" name="q8" value="B"><label>B. Increase Moment</label></div><div class="option"><input type="radio" name="q8" value="C"><label>C. Decrease Force</label></div><div class="option"><input type="radio" name="q8" value="D"><label>D. Friction</label></div></div><div class="guided-hint">Maximize distance l.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q9 --> <div class="question-card" id="q9"><div class="question-text">9. Gravitational field strength further away:</div><div class="options"><div class="option"><input type="radio" name="q9" value="A"><label>A. Stronger</label></div><div class="option"><input type="radio" name="q9" value="B"><label>B. Same</label></div><div class="option"><input type="radio" name="q9" value="C"><label>C. Weaker</label></div><div class="option"><input type="radio" name="q9" value="D"><label>D. Reverse</label></div></div><div class="guided-hint">Like a magnet, distance weakens it.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q10 --> <div class="question-card" id="q10"><div class="question-text">10. "Action at a distance" means:</div><div class="options"><div class="option"><input type="radio" name="q10" value="A"><label>A. Touching</label></div><div class="option"><input type="radio" name="q10" value="B"><label>B. Rope</label></div><div class="option"><input type="radio" name="q10" value="C"><label>C. Force Fields</label></div><div class="option"><input type="radio" name="q10" value="D"><label>D. Remote</label></div></div><div class="guided-hint">No physical contact.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q11 --> <div class="question-card" id="q11"><div class="question-text">11. Two North poles brought together:</div><div class="options"><div class="option"><input type="radio" name="q11" value="A"><label>A. Attract</label></div><div class="option"><input type="radio" name="q11" value="B"><label>B. Repel</label></div><div class="option"><input type="radio" name="q11" value="C"><label>C. Nothing</label></div><div class="option"><input type="radio" name="q11" value="D"><label>D. Spin</label></div></div><div class="guided-hint">Like poles.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q12 --> <div class="question-card" id="q12"><div class="question-text">12. What creates an Electric Field?</div><div class="options"><div class="option"><input type="radio" name="q12" value="A"><label>A. Mass</label></div><div class="option"><input type="radio" name="q12" value="B"><label>B. Magnet</label></div><div class="option"><input type="radio" name="q12" value="C"><label>C. Electric Charge</label></div><div class="option"><input type="radio" name="q12" value="D"><label>D. Vacuum</label></div></div><div class="guided-hint">Name is the clue.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q13 --> <div class="question-card" id="q13"><div class="question-text">13. Coefficient of Friction (μ) unit:</div><div class="options"><div class="option"><input type="radio" name="q13" value="A"><label>A. Newton</label></div><div class="option"><input type="radio" name="q13" value="B"><label>B. Meter</label></div><div class="option"><input type="radio" name="q13" value="C"><label>C. No Unit (Ratio)</label></div><div class="option"><input type="radio" name="q13" value="D"><label>D. Speed</label></div></div><div class="guided-hint">Force / Force.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+
+            <div class="sub-header">Part B: Analytical & Contextual</div>
+
+            <!-- Q14 --> <div class="question-card" id="q14"><div class="question-text">14. Which spanner produces the largest Moment? (A: 20N@0.2m, B: 10N@0.5m, C: 50N@0.1m)</div><div class="options"><div class="option"><input type="radio" name="q14" value="A"><label>A. Spanner A</label></div><div class="option"><input type="radio" name="q14" value="B"><label>B. Spanner B</label></div><div class="option"><input type="radio" name="q14" value="C"><label>C. Spanner C</label></div><div class="option"><input type="radio" name="q14" value="D"><label>D. Tied</label></div></div><div class="guided-hint">M = F x l. (A=4, B=5, C=5).</div><div class="correct-answer-reveal">Correct Answer: C (or B)</div></div>
+            <!-- Q15 --> <div class="question-card" id="q15"><div class="question-text">15. Force needed for Spanner A (0.2m) to make 5Nm moment?</div><div class="options"><div class="option"><input type="radio" name="q15" value="A"><label>A. 15 N</label></div><div class="option"><input type="radio" name="q15" value="B"><label>B. 25 N</label></div><div class="option"><input type="radio" name="q15" value="C"><label>C. 100 N</label></div><div class="option"><input type="radio" name="q15" value="D"><label>D. 2.5 N</label></div></div><div class="guided-hint">5 / 0.2 = ?</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q16 --> <div class="question-card" id="q16"><div class="question-text">16. Graph: Gravity Strength vs Distance (Downward Curve). Interpretation?</div><div class="options"><div class="option"><input type="radio" name="q16" value="A"><label>A. Increases</label></div><div class="option"><input type="radio" name="q16" value="B"><label>B. Constant</label></div><div class="option"><input type="radio" name="q16" value="C"><label>C. Decreases Rapidly</label></div><div class="option"><input type="radio" name="q16" value="D"><label>D. Zero</label></div></div><div class="guided-hint">Downward slope.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q17 --> <div class="question-card" id="q17"><div class="question-text">17. Beam: Left=40N at 2m. Right=?N at 4m. Find Weight.</div><div class="options"><div class="option"><input type="radio" name="q17" value="A"><label>A. 10 N</label></div><div class="option"><input type="radio" name="q17" value="B"><label>B. 20 N</label></div><div class="option"><input type="radio" name="q17" value="C"><label>C. 40 N</label></div><div class="option"><input type="radio" name="q17" value="D"><label>D. 80 N</label></div></div><div class="guided-hint">40*2 = ?*4.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q18 --> <div class="question-card" id="q18"><div class="question-text">18. Highest μ? (Ice: 25/500, Concrete: 300/500, Sandpaper: 450/500)</div><div class="options"><div class="option"><input type="radio" name="q18" value="A"><label>A. Ice</label></div><div class="option"><input type="radio" name="q18" value="B"><label>B. Concrete</label></div><div class="option"><input type="radio" name="q18" value="C"><label>C. Sandpaper</label></div><div class="option"><input type="radio" name="q18" value="D"><label>D. Unknown</label></div></div><div class="guided-hint">Highest Friction/Weight ratio.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q19 --> <div class="question-card" id="q19"><div class="question-text">19. Why is Normal Force same in table?</div><div class="options"><div class="option"><input type="radio" name="q19" value="A"><label>A. Friction irrelevant</label></div><div class="option"><input type="radio" name="q19" value="B"><label>B. Same Object</label></div><div class="option"><input type="radio" name="q19" value="C"><label>C. Gravity constant</label></div><div class="option"><input type="radio" name="q19" value="D"><label>D. Error</label></div></div><div class="guided-hint">Mass doesn't change.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q20 --> <div class="question-card" id="q20"><div class="question-text">20. Resultant: 3N North, 4N East.</div><div class="options"><div class="option"><input type="radio" name="q20" value="A"><label>A. 7 N</label></div><div class="option"><input type="radio" name="q20" value="B"><label>B. 1 N</label></div><div class="option"><input type="radio" name="q20" value="C"><label>C. 5 N</label></div><div class="option"><input type="radio" name="q20" value="D"><label>D. 12 N</label></div></div><div class="guided-hint">3-4-5 Triangle.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q21 --> <div class="question-card" id="q21"><div class="question-text">21. Field Diagram: A (Dense) vs B (Sparse). Stronger?</div><div class="options"><div class="option"><input type="radio" name="q21" value="A"><label>A. Diagram A</label></div><div class="option"><input type="radio" name="q21" value="B"><label>B. Diagram B</label></div><div class="option"><input type="radio" name="q21" value="C"><label>C. Equal</label></div><div class="option"><input type="radio" name="q21" value="D"><label>D. N/A</label></div></div><div class="guided-hint">Density = Strength.</div><div class="correct-answer-reveal">Correct Answer: A</div></div>
+            <!-- Q22 --> <div class="question-card" id="q22"><div class="question-text">22. Lever: Small Input, Large Distance. Output Force?</div><div class="options"><div class="option"><input type="radio" name="q22" value="A"><label>A. Smaller</label></div><div class="option"><input type="radio" name="q22" value="B"><label>B. Larger</label></div><div class="option"><input type="radio" name="q22" value="C"><label>C. Same</label></div><div class="option"><input type="radio" name="q22" value="D"><label>D. Zero</label></div></div><div class="guided-hint">Mechanical Advantage.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q23 --> <div class="question-card" id="q23"><div class="question-text">23. Balance: Left 100 Nm. Right 25 N * X. Find X.</div><div class="options"><div class="option"><input type="radio" name="q23" value="A"><label>A. 2m</label></div><div class="option"><input type="radio" name="q23" value="B"><label>B. 25m</label></div><div class="option"><input type="radio" name="q23" value="C"><label>C. 4m</label></div><div class="option"><input type="radio" name="q23" value="D"><label>D. 0.25m</label></div></div><div class="guided-hint">100 / 25.</div><div class="correct-answer-reveal">Correct Answer: C</div></div>
+            <!-- Q24 --> <div class="question-card" id="q24"><div class="question-text">24. Car Weight doubles. Friction?</div><div class="options"><div class="option"><input type="radio" name="q24" value="A"><label>A. Same</label></div><div class="option"><input type="radio" name="q24" value="B"><label>B. Double</label></div><div class="option"><input type="radio" name="q24" value="C"><label>C. Halve</label></div><div class="option"><input type="radio" name="q24" value="D"><label>D. Zero</label></div></div><div class="guided-hint">Friction is proportional to Weight.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+            <!-- Q25 --> <div class="question-card" id="q25"><div class="question-text">25. Pressure vs Depth graph?</div><div class="options"><div class="option"><input type="radio" name="q25" value="A"><label>A. Flat</label></div><div class="option"><input type="radio" name="q25" value="B"><label>B. Slope Up</label></div><div class="option"><input type="radio" name="q25" value="C"><label>C. Slope Down</label></div><div class="option"><input type="radio" name="q25" value="D"><label>D. Vertical</label></div></div><div class="guided-hint">Deeper = More Pressure.</div><div class="correct-answer-reveal">Correct Answer: B</div></div>
+        </div>
+        
+        <!-- SECTION 2 -->
+        <div class="section">
+            <div class="section-title">Section 2: Open-Ended Questions (10 marks)</div>
+            <div class="sub-header">Fact-based & Analytical Prompts</div>
+
+            <div class="question-card"><div class="question-text">Q26. Broken Bridge</div><p>2m/500N, 4m/250N, 5m/200N. Pattern?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> Moment is constant (1000Nm). Force decreases as Distance increases.</div></div>
+            <div class="question-card"><div class="question-text">Q27. Vector Victory</div><p>80N North + 60N West. Resultant?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> 100 N (Pythagoras).</div></div>
+            <div class="question-card"><div class="question-text">Q28. Slippery Slope</div><p>Calculate μ for Car A (20000N/4000N) & B (10000N/5000N). Which road is rougher?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> A=0.2, B=0.5. Car B is on rougher road.</div></div>
+            <div class="question-card"><div class="question-text">Q29. Magnetic Mystery</div><p>Two North poles facing. Do lines connect or repel?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> Repel (Curve away). Lines never cross.</div></div>
+            <div class="question-card"><div class="question-text">Q30. Seesaw</div><p>Left: 300N at 1.5m. Right: 500N. Find distance.</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> 0.9m (450/500).</div></div>
+            <div class="question-card"><div class="question-text">Q31. Electric Personalities</div><p>Pos-Pos repel. Pos-Neg attract. Neg-Neg?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> Repel.</div></div>
+            <div class="question-card"><div class="question-text">Q32. Gravity</div><p>Earth g=9.8, Jupiter g=24.8. Where are you heaviest?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> Jupiter.</div></div>
+            <div class="question-card"><div class="question-text">Q33. Spanner Logic</div><p>0.1m handle vs 0.4m handle. Which is easier?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> 0.4m (Larger Moment).</div></div>
+            <div class="question-card"><div class="question-text">Q34. Net Force</div><p>20N Right, 5N Left. Net?</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> 15N Right.</div></div>
+            <div class="question-card"><div class="question-text">Q35. Deep Dive</div><p>0m=1atm, 10m=2atm. Predict 30m.</p><textarea class="open-ended-answer"></textarea><div class="model-answer"><strong>Answer:</strong> 4 atm.</div></div>
+        </div>
+        
+        <div class="actions">
+            <button class="grade-btn" onclick="gradeExam()">Submit and Grade Exam</button>
+            <div class="score-display" id="score-display"></div>
+            <div class="grading-details" id="grading-report">
+                <h3>Grading Details</h3>
+                <p>Scroll up to see correct answers and suggested models.</p>
+                <a href="javascript:void(0)" onclick="downloadReport()" class="download-link">Download Full Answer Key (.txt)</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Grade 8 Science Exam: Moment Force and Force Fields | Total Marks: 35</p>
+        </div>
+    </div>
+
+<script>
+    function gradeExam() {
+        const nameInput = document.getElementById('student-name');
+        if (!nameInput.value.trim()) {
+            nameInput.classList.add('input-error');
+            nameInput.scrollIntoView({behavior: 'smooth', block: 'center'});
+            return;
+        } else {
+            nameInput.classList.remove('input-error');
+        }
+
+        const answers = {
+            q1: 'B', q2: 'C', q3: 'B', q4: 'C', q5: 'B',
+            q6: 'A', q7: 'C', q8: 'B', q9: 'C', q10: 'C',
+            q11: 'B', q12: 'C', q13: 'C', q14: 'C', q15: 'B',
+            q16: 'C', q17: 'B', q18: 'C', q19: 'B', q20: 'C',
+            q21: 'A', q22: 'B', q23: 'C', q24: 'B', q25: 'B'
+        };
+
+        let score = 0;
+        let total = 25;
+
+        for (let q in answers) {
+            let selected = document.querySelector(`input[name="${q}"]:checked`);
+            let card = document.getElementById(q);
+            if (selected && selected.value === answers[q]) {
+                score++;
+                if (card) card.style.borderLeftColor = "var(--success)";
+            } else {
+                if (card) card.style.borderLeftColor = "var(--error)";
+            }
+        }
+
+        const display = document.getElementById('score-display');
+        display.style.display = 'block';
+        display.innerHTML = `Result: ${score} / ${total} (${Math.round(score/total*100)}%)`;
+        display.style.color = score > 15 ? "var(--success)" : "var(--error)";
+
+        document.getElementById('grading-report').style.display = 'block';
+        
+        document.querySelectorAll('.correct-answer-reveal').forEach(el => el.style.display = 'block');
+        document.querySelectorAll('.model-answer').forEach(el => el.style.display = 'block');
+        
+        document.getElementById('score-display').scrollIntoView({behavior: 'smooth'});
+    }
+
+    function downloadReport() {
+        const student = document.getElementById('student-name').value || "Student";
+        const content = `
+GRADE 8 SCIENCE EXAM REPORT
+---------------------------
+Student Name: ${student}
+Date: ${new Date().toLocaleDateString()}
+
+SECTION 1: MCQ ANSWER KEY
+-------------------------
+1. B (Turning effect)
+2. C (Nm)
+3. B (Attractive)
+4. C (Sum moments)
+5. B (Claw hammer)
+6. A (Outward)
+7. C (N to S)
+8. B (Increase Moment)
+9. C (Weaker)
+10. C (Force fields)
+11. B (Repel)
+12. C (Electric Charge)
+13. C (Ratio)
+14. C (50N*0.1=5Nm)
+15. B (25N)
+16. C (Decreases)
+17. B (20N)
+18. C (Sandpaper)
+19. B (Same Object)
+20. C (5N)
+21. A (Dense=Strong)
+22. B (Larger Output)
+23. C (4m)
+24. B (Double)
+25. B (Slope Up)
+
+SECTION 2: OPEN-ENDED MODELS
+----------------------------
+26. 1000 Nm. Force decreases as Distance increases.
+27. 100 N (Pythagoras).
+28. Car A u=0.2, Car B u=0.5. Car B is rougher.
+29. Repel. Field lines never cross.
+30. 0.9m.
+31. Repel.
+32. Jupiter.
+33. 0.4m (Larger Moment).
+34. 15N Right.
+35. 4 atm.
+        `;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Science_Exam_Report.txt";
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+    }
+</script>
+</body>
+</html>
